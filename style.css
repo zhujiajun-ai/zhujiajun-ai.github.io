@@ -22,7 +22,7 @@
   --muted: #556c87;
   /* Shared type, spacing and icon sizes for both columns. */
   --name: 32px;
-  --section: 28px;
+  --section: 26px;
   --headline: 17px;
   --body: 16px;
   --label: 15px;
@@ -142,7 +142,6 @@ dialog > div,
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #c5d5e9 transparent;
@@ -184,6 +183,12 @@ h1 {
   line-height: 1.24;
 }
 @media (min-width: 901px) {
+  .tools {
+    margin-top: auto;
+  }
+  nav svg {
+    display: none;
+  }
   /* Only the name sets the portrait's alignment column. */
   .identity {
     display: grid;
@@ -324,8 +329,7 @@ nav svg {
 nav {
   display: grid;
   gap: 3px;
-  --nav-lift: clamp(10px, 10vh - 68px, 28px);
-  margin-block: calc(32px - var(--nav-lift)) var(--nav-lift);
+  margin-top: 16px;
   font-size: var(--label);
   line-height: 1.6;
   font-weight: 500;
@@ -341,27 +345,38 @@ nav a {
   padding: 9px 12px;
   border-radius: 8px;
 }
-nav a:is([aria-current], :hover) svg {
-  color: inherit;
+@media (min-width: 901px) {
+  nav a:is([aria-current], :hover, :focus-visible) {
+    color: var(--ink);
+  }
+  nav a:is([aria-current], :hover, :focus-visible) span {
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+    text-decoration-skip-ink: none;
+  }
 }
-nav a:hover {
-  background: #edf3fa;
-}
-
-nav a[aria-current] {
-  background: #eaf1fb;
-  color: var(--link);
-  font-weight: 600;
-}
-nav a[aria-current]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(50% - 9px);
-  height: 18px;
-  width: 3px;
-  background: var(--blue);
-  border-radius: 3px;
+@media (max-width: 900px) {
+  nav a:is([aria-current], :hover) svg {
+    color: inherit;
+  }
+  nav a:hover {
+    background: #edf3fa;
+  }
+  nav a[aria-current] {
+    background: #eaf1fb;
+    color: var(--link);
+    font-weight: 600;
+  }
+  nav a[aria-current]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(50% - 9px);
+    height: 18px;
+    width: 3px;
+    background: var(--blue);
+    border-radius: 3px;
+  }
 }
 
 .intro-grid {
@@ -909,9 +924,6 @@ dialog p {
   }
   .links {
     margin-top: 12px;
-  }
-  nav {
-    margin-block: 12px;
   }
   .tools {
     padding-top: 18px;
