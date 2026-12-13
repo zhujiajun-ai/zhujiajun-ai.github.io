@@ -23,7 +23,7 @@
   /* Shared type, spacing and icon sizes for both columns. */
   --name: 32px;
   --section: 28px;
-  --headline: 18px;
+  --headline: 17px;
   --body: 16px;
   --label: 15px;
   --detail: 14px;
@@ -398,9 +398,6 @@ html[lang="zh-CN"] .summary[lang="en"] {
   font-weight: 550;
 }
 .role {
-  font-size: var(--headline);
-  line-height: 30px;
-  letter-spacing: -0.016em;
   text-wrap: balance;
 }
 .role a {
@@ -658,10 +655,10 @@ ul {
   #updates li {
     flex: auto;
   }
-  /* The first news line shares the optical centre of the 30px lead. */
+  /* Centre the first 20px news line against the 28px introduction. */
   #updates li:first-child {
     align-content: start;
-    padding-top: 5px;
+    padding-top: 4px;
     flex-grow: 0.5;
   }
 }
@@ -1056,7 +1053,6 @@ dialog p {
     --gutter: 6vw;
     --name: 30px;
     --section: 24px;
-    --headline: 17px;
     --body: 15px;
     --section-gap: 36px;
     --heading-gap: 16px;
@@ -1080,10 +1076,6 @@ dialog p {
   }
   .summary {
     line-height: 25px;
-  }
-  .role {
-    font-size: 16px;
-    line-height: 26px;
   }
   .interests {
     gap: 9px;
@@ -1214,7 +1206,6 @@ dialog p {
   font-weight: 600;
 }
 .paper {
-  --headline: 17px;
   --meta: 12.5px;
   display: grid;
   scroll-margin-top: 16px;
