@@ -397,9 +397,6 @@ html[lang="zh-CN"] .summary[lang="en"] {
 .bio strong {
   font-weight: 550;
 }
-.role {
-  text-wrap: balance;
-}
 .role a {
   color: var(--link);
   white-space: nowrap;
